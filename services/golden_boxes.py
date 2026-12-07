@@ -510,10 +510,10 @@ def challenge_image(answer, image_scale=1.0):
     # Different digit counts are fitted to the resulting canvas dimensions.
     # Telegram photo constraint: width + height must remain <= 10,000.
     try:
-        scale = max(0.5, min(2.2, float(image_scale or 1.0)))
+        scale = max(0.5, min(2000, float(image_scale or 1.0)))
     except (TypeError, ValueError):
         scale = 1.0
-    width = 3000
+    width = 300
     height = max(625, int(1250 * scale))
     # Telegram's photo constraint: width + height <= 10,000.
     if width + height > 9990:
